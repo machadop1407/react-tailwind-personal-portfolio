@@ -1,47 +1,68 @@
-import { ArrowUpRight, Github } from "lucide-react";
+import { ArrowUpRight, ExternalLink, X } from "lucide-react";
 import { AnimatedBorderButton } from "@/components/AnimatedBorderButton";
-const projects = [
+import { useState } from "react";
+const certificates = [
   {
-    title: "Fintech Dashboard",
+    title: "Javascript",
     description:
-      "A comprehensive financial analytics platform with real-time data visualization, portfolio management, and AI-powered insights.",
-    image: "/projects/project1.png",
-    tags: ["React", "Typescript", "NodeJS"],
+      "Certificate covering core JavaScript concepts: ES6+, DOM manipulation, and asynchronous programming.",
+    image: "/certs/Javascript.png",
+    tags: ["JavaScript", "ES6", "DOM"],
     link: "#",
     github: "#",
+    issuer: "freeCodeCamp",
+    url: "https://www.sololearn.com/en/",
   },
   {
-    title: "E-Commerce Platform",
+    title: "SQL Intermediate",
     description:
-      "A full-featured e-commerce solution with inventory management, payment processing, and analytics dashboard.",
-    image: "/projects/project2.png",
-    tags: ["Next.js", "Stripe", "PostgreSQL", "Tailwind"],
+      "Certificate focused on intermediate SQL topics: joins, aggregation, indexing, and query optimization.",
+    image: "/certs/SQL Intermediate.png",
+    tags: ["SQL", "Databases"],
     link: "#",
     github: "#",
+    issuer: "Coursera",
+    url: "https://www.sololearn.com/en/",
   },
   {
-    title: "AI Writing Assistant",
+    title: "Generative AI in Practice",
     description:
-      "An intelligent writing tool powered by GPT-4, helping users create better content faster.",
-    image: "/projects/project3.png",
-    tags: ["React", "OpenAI", "Python", "FastAPI"],
+      "Practical certificate on generative AI workflows, model prompts, and real-world applications.",
+    image: "/certs/Generative AI in Practice.png",
+    tags: ["AI", "ML", "Generative"],
     link: "#",
     github: "#",
+    issuer: "Udemy",
+    url: "https://www.sololearn.com/en/",
   },
   {
-    title: "Project Management Tool",
+    title: "Backend Dev and API",
     description:
-      "A collaborative workspace for teams with real-time updates, task tracking, and integrations.",
-    image: "/projects/project4.png",
-    tags: ["Next.js", "Socket.io", "MongoDB", "Redis"],
+      "Certificate on backend development: REST APIs, authentication, and building scalable services.",
+    image: "/certs/BackendDevandAPI.jpg",
+    tags: ["APIs", "NodeJS", "Backend"],
     link: "#",
     github: "#",
+    issuer: "edX",
+    url: "https://www.freecodecamp.org/learn/back-end-development-and-apis/",
+  },
+  {
+    title: "Operating System Basics",
+    description:
+      "Certificate introducing OS fundamentals: processes, memory management, and file systems.",
+    image: "/certs/OperatingSystemBasics.png",
+    tags: ["OS", "Systems"],
+    link: "#",
+    github: "#",
+    issuer: "LinkedIn Learning",
+    url: "https://share.google/Wc1zPYxDPuyHxQSDC",
   },
 ];
 
-export const Projects = () => {
+export const Certificates = () => {
+  const [selected, setSelected] = useState(null);
   return (
-    <section id="projects" className="py-32 relative overflow-hidden">
+    <section id="certs" className="py-32 relative overflow-hidden">
       {/* Bg glows */}
       <div className="absolute top-1/4 right-0 w-96 h-96 bg-primary/5 rounded-full blur-3xl" />
       <div className="absolute bottom-1/4 left-0 w-64 h-64 bg-highlight/5 rounded-full blur-3xl" />
@@ -49,30 +70,29 @@ export const Projects = () => {
         {/* Section Header */}
         <div className="text-center mx-auto max-w-3xl mb-16">
           <span className="text-secondary-foreground text-sm font-medium tracking-wider uppercase animate-fade-in">
-            Featured Work
+            Certificates
           </span>
           <h2 className="text-4xl md:text-5xl font-bold mt-4 mb-6 animate-fade-in animation-delay-100 text-secondary-foreground">
-            Projects that
-            <span className="font-serif italic font-normal text-white">
-              {" "}
-              make an impact.
-            </span>
+            Certificates I
+            <span className="font-serif italic font-normal text-white"> earned</span>
           </h2>
           <p className="text-muted-foreground animate-fade-in animation-delay-200">
-            A selection of my recent work, from complex web applications to
-            innovative tools that solve real-world problems.
+            A showcase of certifications and completed courses across web,
+            backend, and systems topics.
           </p>
         </div>
 
         {/* Projects Grid */}
         <div className="grid md:grid-cols-2 gap-8">
-          {projects.map((project, idx) => (
+          {certificates.map((project, idx) => (
             <div
               key={idx}
               className="group glass rounded-2xl overflow-hidden animate-fade-in md:row-span-1"
               style={{ animationDelay: `${(idx + 1) * 100}ms` }}
             >
               {/* Image */}
+
+              
               <div className="relative overflow-hidden aspect-video">
                 <img
                   src={project.image}
@@ -87,16 +107,22 @@ export const Projects = () => {
                 {/* Overlay Links */}
                 <div className="absolute inset-0 flex items-center justify-center gap-4 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
                   <a
-                    href={project.link}
+                    href="#"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      setSelected(project);
+                    }}
                     className="p-3 rounded-full glass hover:bg-primary hover:text-primary-foreground transition-all"
                   >
                     <ArrowUpRight className="w-5 h-5" />
                   </a>
                   <a
-                    href={project.github}
+                    href={project.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
                     className="p-3 rounded-full glass hover:bg-primary hover:text-primary-foreground transition-all"
                   >
-                    <Github className="w-5 h-5" />
+                    <ExternalLink className="w-5 h-5" />
                   </a>
                 </div>
               </div>
@@ -134,12 +160,40 @@ export const Projects = () => {
 
         {/* View All CTA */}
         <div className="text-center mt-12 animate-fade-in animation-delay-500">
-          <AnimatedBorderButton>
-            View All Projects
+          <AnimatedBorderButton onClick={() => setSelected(certificates[0])}>
+            View All Certificates
             <ArrowUpRight className="w-5 h-5" />
           </AnimatedBorderButton>
         </div>
       </div>
+      {selected && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-6">
+          <div
+            className="absolute inset-0 bg-black/60"
+            onClick={() => setSelected(null)}
+          />
+
+          <div className="relative z-10 w-full max-w-4xl bg-card rounded-2xl overflow-hidden glass p-6">
+            <button
+              onClick={() => setSelected(null)}
+              className="absolute right-4 top-4 p-2 rounded-full hover:bg-surface"
+            >
+              <X className="w-5 h-5" />
+            </button>
+
+            <div className="grid md:grid-cols-2 gap-6 items-start">
+              <div className="flex items-center justify-center">
+                <img
+                  src={selected.image}
+                  alt={selected.title}
+                  className="max-h-[60vh] w-full object-contain rounded"
+                />
+              </div>
+
+            </div>
+          </div>
+        </div>
+      )}
     </section>
   );
 };

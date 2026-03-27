@@ -1,9 +1,8 @@
 import { Navbar } from "@/layout/Navbar";
-import { Hero } from "@/sections/Hero";
+import { Her } from "@/sections/Her";
 import { About } from "@/sections/About";
-import { Projects } from "@/sections/Projects";
+import { Certificates } from "@/sections/Certificates";
 import { Experience } from "@/sections/Experience";
-import { Testimonials } from "@/sections/Testimonials";
 import { Contact } from "@/sections/Contact";
 import { Footer } from "./layout/Footer";
 
@@ -12,11 +11,10 @@ function App() {
     <div className="min-h-screen overflow-x-hidden">
       <Navbar />
       <main>
-        <Hero />
+        <Her />
         <About />
-        <Projects />
+        <Certificates />
         <Experience />
-        <Testimonials />
         <Contact />
       </main>
       <Footer />
