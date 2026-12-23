@@ -26,6 +26,7 @@
 @layer base {
   html {
     scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
   }
 
   button {
@@ -129,6 +130,11 @@
     animation: marquee 30s linear infinite;
   }
 
+  .drift-dot {
+    animation: slow-drift var(--drift-duration, 20s) ease-in-out
+      var(--drift-delay, 0s) infinite;
+  }
+
   .animation-delay-100 {
     animation-delay: 100ms;
   }
@@ -180,5 +186,30 @@
     box-shadow: 0 0 40px
         color-mix(in srgb, var(--color-primary) 35%, transparent),
       0 0 80px color-mix(in srgb, var(--color-primary) 25%, transparent);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .drift-dot,
+  .animate-marquee,
+  .animate-float,
+  .animate-bounce,
+  .animate-pulse,
+  .animate-fade-in {
+    animation: none !important;
+  }
+
+  .group:hover .animated-border-path {
+    animation: none !important;
+  }
+
+  *,
+  ::before,
+  ::after {
+    transition-duration: 0.01ms !important;
   }
 }

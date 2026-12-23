@@ -2,152 +2,216 @@ import { Button } from "@/components/Button";
 import {
   ArrowRight,
   ChevronDown,
+  Download,
   Github,
   Linkedin,
   Twitter,
-  Download,
 } from "lucide-react";
 import { AnimatedBorderButton } from "../components/AnimatedBorderButton";
 
 const skills = [
+  "TypeScript",
   "React",
   "Next.js",
-  "TypeScript",
+  "Tailwind CSS",
   "Node.js",
-  "GraphQL",
+  "Express.js",
+  "Python",
   "PostgreSQL",
   "MongoDB",
-  "Redis",
-  "Docker",
-  "AWS",
-  "Vercel",
-  "Tailwind CSS",
   "Prisma",
-  "Jest",
-  "Cypress",
-  "Figma",
+  "Supabase",
+  "Redis",
+  "LangChain",
+  "LangGraph",
+  "RAG",
+  "AI Agents",
+  "MCP",
+  "Vector Databases",
+  "Docker",
   "Git",
-  "GitHub Actions",
+  "GitHub",
+  "Vercel",
 ];
+
+const socialLinks = [
+  { label: "GitHub", href: "#", icon: Github },
+  { label: "LinkedIn", href: "#", icon: Linkedin },
+  { label: "Twitter", href: "#", icon: Twitter },
+];
+
+// Deterministic decorative dots: generated once at module load so they stay
+// stable across renders and reloads (no Math.random during render).
+const createDriftDots = (count) => {
+  let seed = 2027;
+  const random = () => {
+    seed = (seed * 16807) % 2147483647;
+    return (seed - 1) / 2147483646;
+  };
+
+  return Array.from({ length: count }, (_, index) => ({
+    left: `${(random() * 100).toFixed(2)}%`,
+    top: `${(random() * 100).toFixed(2)}%`,
+    duration: `${(15 + random() * 20).toFixed(1)}s`,
+    delay: `${(random() * 5).toFixed(1)}s`,
+    desktopOnly: index >= 18,
+  }));
+};
+
+const driftDots = createDriftDots(30);
+
+const focusRing =
+  "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background";
 
 export const Hero = () => {
   return (
-    <section className="relative min-h-screen flex items-center overflow-hidden">
-      {/* Bg */}
-      <div className="absolute inset-0">
+    <section
+      id="home"
+      aria-labelledby="hero-heading"
+      className="relative flex min-h-dvh items-center overflow-hidden"
+    >
+      {/* Background */}
+      <div className="absolute inset-0" aria-hidden="true">
         <img
           src="/hero-bg.jpg"
-          alt="Hero image"
-          className="w-full h-full object-cover opacity-40"
+          alt=""
+          width={1920}
+          height={1080}
+          fetchPriority="high"
+          decoding="async"
+          className="h-full w-full object-cover opacity-40"
         />
-        <div className="absolute inset-0 bg-gradient-to-b from-background/20 via-background/80 to-background" />
+        <div className="absolute inset-0 bg-linear-to-b from-background/20 via-background/80 to-background" />
       </div>
 
-      {/* Green Dots */}
-      <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        {[...Array(30)].map((_, i) => (
-          <div
-            className="absolute w-1.5 h-1.5 rounded-full opacity-60"
+      {/* Decorative dots */}
+      <div
+        className="pointer-events-none absolute inset-0 overflow-hidden"
+        aria-hidden="true"
+      >
+        {driftDots.map((dot, index) => (
+          <span
+            key={index}
+            className={`drift-dot absolute h-1.5 w-1.5 rounded-full bg-primary opacity-60 ${
+              dot.desktopOnly ? "hidden sm:block" : ""
+            }`}
             style={{
-              backgroundColor: "#20B2A6",
-              left: `${Math.random() * 100}%`,
-              top: `${Math.random() * 100}%`,
-              animation: `slow-drift ${
-                15 + Math.random() * 20
-              }s ease-in-out infinite`,
-              animationDelay: `${Math.random() * 5}s`,
+              left: dot.left,
+              top: dot.top,
+              "--drift-duration": dot.duration,
+              "--drift-delay": dot.delay,
             }}
           />
         ))}
       </div>
 
       {/* Content */}
-      <div className="container mx-auto px-6 pt-32 pb-20 relative z-10">
-        <div className="grid lg:grid-cols-2 gap-12 items-center">
+      <div className="container relative z-10 mx-auto px-6 pb-16 pt-28 md:pb-20 md:pt-32">
+        <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
           {/* Left Column - Text Content */}
           <div className="space-y-8">
             <div className="animate-fade-in">
-              <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full glass text-sm text-primary">
-                <span className="w-2 h-2 bg-primary rounded-full animate-pulse" />
+              <span className="glass inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-xs text-primary sm:px-4 sm:py-2 sm:text-sm">
+                <span
+                  aria-hidden="true"
+                  className="h-2 w-2 animate-pulse rounded-full bg-primary"
+                />
                 Software Engineer • React Specialist
               </span>
             </div>
 
             {/* Headline */}
-            <div className="space-y-4">
-              <h1 className="text-5xl md:text-6xl lg:text-7xl font-bold leading-tight animate-fade-in animation-delay-100">
-                Crafting <span className="text-primary glow-text">digital</span>
-                <br />
-                experiences with
-                <br />
-                <span className="font-serif italic font-normal text-white">
+            <div className="space-y-5">
+              <h1
+                id="hero-heading"
+                className="text-balance text-4xl font-bold leading-[1.1] tracking-tight animate-fade-in animation-delay-100 sm:text-5xl md:text-6xl lg:text-7xl lg:leading-[1.05]"
+              >
+                Crafting <span className="text-primary glow-text">digital</span>{" "}
+                experiences with{" "}
+                <span className="font-serif font-normal italic text-white">
                   precision.
                 </span>
               </h1>
-              <p className="text-lg text-muted-foreground max-w-lg animate-fade-in animation-delay-200">
-                Hi, I'm Pedro Machado — a software engineer specializing in
-                React, Next.js, and TypeScript. I build scalable, performant web
-                applications that users love.
+              <p className="max-w-lg text-pretty text-base leading-relaxed text-muted-foreground animate-fade-in animation-delay-200 sm:text-lg">
+                Hi, I'm Chandan — a Full-Stack & AI Developer crafting modern web experiences and intelligent AI-powered applications.
               </p>
             </div>
 
             {/* CTAs */}
-            <div className="flex flex-wrap gap-4 animate-fade-in animation-delay-300">
-              <Button size="lg">
-                Contact Me <ArrowRight className="w-5 h-5" />
+            <div className="flex flex-wrap items-center gap-3 animate-fade-in animation-delay-300 sm:gap-4">
+              <Button href="#contact" size="lg">
+                Contact Me
+                <ArrowRight
+                  aria-hidden="true"
+                  className="h-5 w-5 transition-transform duration-200 group-hover:translate-x-0.5"
+                />
               </Button>
-              <AnimatedBorderButton>
-                <Download className="w-5 h-5" />
+              <AnimatedBorderButton href="/resume.pdf" download>
+                <Download aria-hidden="true" className="h-5 w-5" />
                 Download CV
               </AnimatedBorderButton>
             </div>
 
             {/* Social Links */}
-            <div className="flex items-center gap-4 animate-fade-in animation-delay-400">
-              <span className="text-sm text-muted-foreground">Follow me: </span>
-              {[
-                { icon: Github, href: "#" },
-                { icon: Linkedin, href: "#" },
-                { icon: Twitter, href: "#" },
-              ].map((social, idx) => (
-                <a
-                  key={idx}
-                  href={social.href}
-                  className="p-2 rounded-full glass hover:bg-primary/10 hover:text-primary transition-all duration-300"
-                >
-                  {<social.icon className="w-5 h-5" />}
-                </a>
-              ))}
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-3 animate-fade-in animation-delay-400">
+              <span
+                id="hero-social-label"
+                className="text-sm text-muted-foreground"
+              >
+                Follow me:
+              </span>
+              <ul
+                aria-labelledby="hero-social-label"
+                className="flex items-center gap-2.5"
+              >
+                {socialLinks.map((social) => (
+                  <li key={social.label}>
+                    <a
+                      href={social.href}
+                      aria-label={social.label}
+                      className={`glass inline-flex size-11 items-center justify-center rounded-full text-foreground/80 transition-colors duration-200 hover:bg-primary/10 hover:text-primary ${focusRing}`}
+                    >
+                      <social.icon aria-hidden="true" className="h-5 w-5" />
+                    </a>
+                  </li>
+                ))}
+              </ul>
             </div>
           </div>
+
           {/* Right Column - Profile Image */}
-          <div className="relatice animate-fade-in animation-delay-300">
-            {/* Profile Image */}
-            <div className="relative max-w-md mx-auto">
+          <div className="relative animate-fade-in animation-delay-300">
+            <div className="relative mx-auto max-w-md">
               <div
-                className="absolute inset-0 
-              rounded-3xl bg-gradient-to-br 
-              from-primary/30 via-transparent 
-              to-primary/10 blur-2xl animate-pulse"
+                aria-hidden="true"
+                className="absolute inset-0 rounded-3xl bg-linear-to-br from-primary/30 via-transparent to-primary/10 blur-2xl animate-pulse"
               />
-              <div className="relative glass rounded-3xl p-2 glow-border">
+              <div className="glass relative rounded-3xl p-2 glow-border">
                 <img
-                  src="/profile-photo.jpg"
+                  src="/chandan pic.jpg"
                   alt="Pedro Machado"
-                  className="w-full aspect-[4/5] object-cover rounded-2xl"
+                  width={512}
+                  height={640}
+                  fetchPriority="high"
+                  decoding="async"
+                  draggable={false}
+                  className="aspect-[4/5] w-full rounded-2xl object-cover"
                 />
 
                 {/* Floating Badge */}
-                <div className="absolute -bottom-4 -right-4 glass rounded-xl px-4 py-3 animate-float">
+                <div className="glass absolute -bottom-4 -right-4 rounded-xl px-4 py-3 animate-float">
                   <div className="flex items-center gap-3">
-                    <div className="w-3 h-3 bg-green-500 rounded-full animate-pulse" />
+                    <span
+                      aria-hidden="true"
+                      className="h-3 w-3 animate-pulse rounded-full bg-green-500"
+                    />
                     <span className="text-sm font-medium">
                       Available for work
                     </span>
                   </div>
                 </div>
                 {/* Stats Badge */}
-                <div className="absolute -top-4 -left-4 glass rounded-xl px-4 py-3 animate-float animation-delay-500">
+                <div className="glass absolute -top-4 -left-4 rounded-xl px-4 py-3 animate-float animation-delay-500">
                   <div className="text-2xl font-bold text-primary">5+</div>
                   <div className="text-xs text-muted-foreground">
                     Years Exp.
@@ -159,42 +223,61 @@ export const Hero = () => {
         </div>
 
         {/* Skills Section */}
-        <div className="mt-20 animate-fade-in animation-delay-600">
-          <p className="text-sm text-muted-foreground mb-6 text-center">
+        <div className="mt-16 animate-fade-in animation-delay-600 sm:mt-20">
+          <p className="mb-6 text-center text-sm text-muted-foreground">
             Technologies I work with
           </p>
-          <div className="relative overflow-hidden">
+          <div className="group relative overflow-hidden">
             <div
-              className="absolute left-0 top-0 bottom-0 w-32
-             bg-gradient-to-r from-background to-transparent z-10"
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-y-0 left-0 z-10 w-16 bg-linear-to-r from-background to-transparent sm:w-32"
             />
             <div
-              className="absolute right-0 top-0 bottom-0 w-32
-             bg-gradient-to-l from-background to-transparent z-10"
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-y-0 right-0 z-10 w-16 bg-linear-to-l from-background to-transparent sm:w-32"
             />
-            <div className="flex animate-marquee">
-              {[...skills, ...skills].map((skill, idx) => (
-                <div key={idx} className="flex-shrink-0 px-8 py-4">
-                  <span className="text-xl font-semibold text-muted-foreground/50 hover:text-muted-foreground transition-colors">
-                    {skill}
-                  </span>
-                </div>
+            <div className="flex w-max animate-marquee group-hover:[animation-play-state:paused] motion-reduce:w-full motion-reduce:animate-none">
+              {[0, 1].map((copy) => (
+                <ul
+                  key={copy}
+                  aria-hidden={copy === 1 ? "true" : undefined}
+                  className={
+                    copy === 0
+                      ? "flex shrink-0 items-center motion-reduce:w-full motion-reduce:flex-wrap motion-reduce:justify-center"
+                      : "flex shrink-0 items-center motion-reduce:hidden"
+                  }
+                >
+                  {skills.map((skill) => (
+                    <li key={skill} className="shrink-0 px-5 py-4 sm:px-8">
+                      <span className="text-lg font-semibold text-muted-foreground/60 transition-colors hover:text-foreground sm:text-xl">
+                        {skill}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
               ))}
             </div>
           </div>
         </div>
       </div>
 
-      <div
-        className="absolute bottom-8 left-1/2 -translate-x-1/2 
-      animate-fade-in animation-delay-800"
-      >
+      {/* Scroll Cue */}
+      <div className="absolute bottom-6 left-1/2 hidden -translate-x-1/2 animate-fade-in animation-delay-800 md:block">
         <a
           href="#about"
-          className="flex flex-col items-center gap-2 text-muted-foreground hover:text-primary transition-colors group"
+          aria-label="Scroll to About section"
+          className={`group flex flex-col items-center gap-1.5 rounded-full px-3 py-2 text-muted-foreground transition-colors hover:text-primary ${focusRing}`}
         >
-          <span className="text-xs uppercase tracking-wider">Scroll</span>
-          <ChevronDown className="w-6 h-6 animate-bounce" />
+          <span
+            aria-hidden="true"
+            className="text-[11px] uppercase tracking-[0.2em]"
+          >
+            Scroll
+          </span>
+          <ChevronDown
+            aria-hidden="true"
+            className="h-5 w-5 animate-bounce"
+          />
         </a>
       </div>
     </section>
